@@ -5,7 +5,7 @@ from launch_ros.actions import Node
 from ament_index_python.packages import get_package_share_directory
 
 def generate_launch_description():
-    pkg_share_dir = get_package_share_directory('stanford_description')
+    pkg_share_dir = get_package_share_directory('stanford_resources')
 
     # Get the path to your plain URDF file (stanford.urdf)
     urdf_file_path = os.path.join(
@@ -25,12 +25,6 @@ def generate_launch_description():
         parameters=[{'robot_description': robot_description_content}]
     )
 
-    # Joint State Publisher GUI Node
-    joint_state_publisher_gui_node = Node(
-        package='joint_state_publisher_gui',
-        executable='joint_state_publisher_gui',
-        name='joint_state_publisher_gui'
-    )
 
     # RViz Node
     rviz_config_file = PathJoinSubstitution([pkg_share_dir, 'rviz', 'stanford.rviz'])
@@ -43,7 +37,6 @@ def generate_launch_description():
     )
 
     return LaunchDescription([
-        robot_state_publisher_node,
-        joint_state_publisher_gui_node,
-        rviz_node,
-    ])
+    robot_state_publisher_node,
+    rviz_node,
+])

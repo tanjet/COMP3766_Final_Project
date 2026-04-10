@@ -1,0 +1,10 @@
+moveit_setup_assistant_config:
+  urdf:
+    package: stanford_resources
+    relative_path: urdf/stanford.urdf
+  srdf:
+    relative_path: config/stanford_robot.srdf
+  package_settings:
+    author_name: ""
+    author_email: ""
+    generated_timestamp: 1775832992
